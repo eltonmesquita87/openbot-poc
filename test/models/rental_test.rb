@@ -34,6 +34,13 @@ class RentalTest < ActiveSupport::TestCase
     assert rental.update(returned_at: Time.current)
   end
 
+  test "banco impede duas locações em aberto do mesmo filme, mesmo sem validação" do
+    Rental.create!(customer: customers(:ana), movie: movies(:alien))
+    duplicada = Rental.new(customer: customers(:bruno), movie: movies(:alien), rented_at: Time.current)
+
+    assert_raises(ActiveRecord::RecordNotUnique) { duplicada.save!(validate: false) }
+  end
+
   test "cliente e filme são obrigatórios" do
     rental = Rental.new
     assert_not rental.valid?

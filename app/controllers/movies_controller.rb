@@ -41,8 +41,11 @@ class MoviesController < ApplicationController
 
   # DELETE /movies/1
   def destroy
-    @movie.destroy!
-    redirect_to movies_path, notice: "Filme excluído com sucesso.", status: :see_other
+    if @movie.destroy
+      redirect_to movies_path, notice: "Filme excluído com sucesso.", status: :see_other
+    else
+      redirect_to movies_path, alert: @movie.errors.full_messages.to_sentence, status: :see_other
+    end
   end
 
   private

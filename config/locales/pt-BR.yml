@@ -26,6 +26,8 @@ pt-BR:
     errors:
       messages:
         required: "é obrigatório"
+        restrict_dependent_destroy:
+          has_many: "Não é possível excluir: há locações (histórico) vinculadas."
   date:
     formats:
       default: "%d/%m/%Y"

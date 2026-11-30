@@ -41,8 +41,11 @@ class CustomersController < ApplicationController
 
   # DELETE /customers/1
   def destroy
-    @customer.destroy!
-    redirect_to customers_path, notice: "Cliente excluído com sucesso.", status: :see_other
+    if @customer.destroy
+      redirect_to customers_path, notice: "Cliente excluído com sucesso.", status: :see_other
+    else
+      redirect_to customers_path, alert: @customer.errors.full_messages.to_sentence, status: :see_other
+    end
   end
 
   private

@@ -40,7 +40,7 @@ class CustomersControllerTest < ActionDispatch::IntegrationTest
 
   test "should destroy customer" do
     assert_difference("Customer.count", -1) do
-      delete customer_url(@customer)
+      delete customer_url(customers(:bruno))
     end
 
     assert_redirected_to customers_url

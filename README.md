@@ -17,6 +17,8 @@ bin/rails db:setup
 bin/rails server
 ```
 
+Se já existir um banco local com dados, use `bin/rails db:reset` (apaga e recria o banco) no lugar de `db:setup`.
+
 Abra http://localhost:3000.
 
 ## Testes

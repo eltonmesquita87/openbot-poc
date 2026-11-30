@@ -40,7 +40,7 @@ class MoviesControllerTest < ActionDispatch::IntegrationTest
 
   test "should destroy movie" do
     assert_difference("Movie.count", -1) do
-      delete movie_url(@movie)
+      delete movie_url(movies(:alien))
     end
 
     assert_redirected_to movies_url

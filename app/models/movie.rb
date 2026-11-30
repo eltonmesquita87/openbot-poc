@@ -1,5 +1,5 @@
 class Movie < ApplicationRecord
-  has_many :rentals, dependent: :destroy
+  has_many :rentals, dependent: :restrict_with_error
 
   validates :title, presence: true
 

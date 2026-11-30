@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_012756) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_020000) do
   create_table "customers", force: :cascade do |t|
     t.string "name"
     t.string "phone"
@@ -34,6 +34,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_012756) do
     t.datetime "updated_at", null: false
     t.index ["customer_id"], name: "index_rentals_on_customer_id"
     t.index ["movie_id"], name: "index_rentals_on_movie_id"
+    t.index ["movie_id"], name: "index_rentals_on_movie_id_when_open", unique: true, where: "returned_at IS NULL"
   end
 
   add_foreign_key "rentals", "customers"

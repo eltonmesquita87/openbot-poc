@@ -35,6 +35,24 @@ class RentalsControllerTest < ActionDispatch::IntegrationTest
     assert rental.reload.returned?
   end
 
+  test "não exclui filme nem cliente com histórico de locações" do
+    Rental.create!(customer: customers(:ana), movie: movies(:alien))
+
+    assert_no_difference([ "Movie.count", "Customer.count", "Rental.count" ]) do
+      delete movie_url(movies(:alien))
+      assert_redirected_to movies_url
+      assert_equal "Não é possível excluir: há locações (histórico) vinculadas.", flash[:alert]
+
+      delete customer_url(customers(:ana))
+      assert_redirected_to customers_url
+      assert_equal "Não é possível excluir: há locações (histórico) vinculadas.", flash[:alert]
+    end
+  end
+
+  test "exclui filme sem locações" do
+    assert_difference("Movie.count", -1) { delete movie_url(movies(:alien)) }
+  end
+
   test "lista de filmes mostra disponível e alugado" do
     Rental.create!(customer: customers(:ana), movie: movies(:alien))
     get movies_url
