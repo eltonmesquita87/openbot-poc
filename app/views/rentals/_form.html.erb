@@ -1,0 +1,25 @@
+<%= form_with(model: rental) do |form| %>
+  <% if rental.errors.any? %>
+    <div style="color: red" id="error_explanation">
+      <ul>
+        <% rental.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :customer_id, style: "display: block" %>
+    <%= form.collection_select :customer_id, Customer.order(:name), :id, :name, prompt: "Selecione o cliente" %>
+  </div>
+
+  <div>
+    <%= form.label :movie_id, style: "display: block" %>
+    <%= form.collection_select :movie_id, Movie.order(:title), :id, :title, prompt: "Selecione o filme" %>
+  </div>
+
+  <div>
+    <%= form.submit "Registrar locação" %>
+  </div>
+<% end %>

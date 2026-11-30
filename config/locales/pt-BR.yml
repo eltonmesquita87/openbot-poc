@@ -1,0 +1,41 @@
+pt-BR:
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "é obrigatório"
+      required: "é obrigatório"
+  activerecord:
+    models:
+      customer: Cliente
+      movie: Filme
+      rental: Locação
+    attributes:
+      customer:
+        name: Nome
+        phone: Telefone
+        email: E-mail
+      movie:
+        title: Título
+      rental:
+        customer: Cliente
+        customer_id: Cliente
+        movie: Filme
+        movie_id: Filme
+        rented_at: Alugado em
+        returned_at: Devolvido em
+    errors:
+      messages:
+        required: "é obrigatório"
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d/%m"
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d/%m/%Y %H:%M"
+  helpers:
+    submit:
+      create: "Salvar %{model}"
+      update: "Salvar %{model}"
+      submit: "Salvar %{model}"

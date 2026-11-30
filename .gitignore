@@ -1,0 +1,21 @@
+# Logs e temporários
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Bancos SQLite locais
+/storage/*
+!/storage/.keep
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# Segredos
+/config/master.key
+/config/credentials/*.key
+.env*
+
+# Outros
+/public/assets
+/node_modules
+.bundle
