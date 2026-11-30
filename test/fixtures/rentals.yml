@@ -1,0 +1,6 @@
+# Matrix: locação já devolvida. Alien: livre (sem locações).
+matrix_devolvido:
+  customer: ana
+  movie: matrix
+  rented_at: 2026-11-01 10:00:00
+  returned_at: 2026-11-02 10:00:00

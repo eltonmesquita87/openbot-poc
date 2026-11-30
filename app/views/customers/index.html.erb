@@ -1,0 +1,17 @@
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
+
+<% content_for :title, "Clientes" %>
+
+<h1>Clientes</h1>
+
+<div id="customers">
+  <% @customers.each do |customer| %>
+    <%= render customer %>
+    <p>
+      <%= link_to "Ver este cliente", customer %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "Novo cliente", new_customer_path %>

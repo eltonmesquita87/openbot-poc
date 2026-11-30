@@ -1,0 +1,11 @@
+<div id="<%= dom_id movie %>">
+  <div>
+    <strong>Título:</strong>
+    <%= movie.title %>
+  </div>
+
+  <div>
+    <strong>Situação:</strong>
+    <%= movie.rented? ? "Alugado" : "Disponível" %>
+  </div>
+</div>

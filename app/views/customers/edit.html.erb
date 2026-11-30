@@ -1,0 +1,12 @@
+<% content_for :title, "Editando cliente" %>
+
+<h1>Editando cliente</h1>
+
+<%= render "form", customer: @customer %>
+
+<br>
+
+<div>
+  <%= link_to "Ver este cliente", @customer %> |
+  <%= link_to "Voltar para clientes", customers_path %>
+</div>

@@ -1,0 +1,17 @@
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
+
+<% content_for :title, "Filmes" %>
+
+<h1>Filmes</h1>
+
+<div id="movies">
+  <% @movies.each do |movie| %>
+    <%= render movie %>
+    <p>
+      <%= link_to "Ver este filme", movie %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "Novo filme", new_movie_path %>

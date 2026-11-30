@@ -1,0 +1,35 @@
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
+
+<% content_for :title, "Locações" %>
+
+<h1>Locações</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Cliente</th>
+      <th>Filme</th>
+      <th>Alugado em</th>
+      <th>Devolvido em</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @rentals.each do |rental| %>
+      <tr id="<%= dom_id rental %>">
+        <td><%= rental.customer.name %></td>
+        <td><%= rental.movie.title %></td>
+        <td><%= l rental.rented_at, format: :short %></td>
+        <td><%= rental.returned? ? l(rental.returned_at, format: :short) : "—" %></td>
+        <td>
+          <% unless rental.returned? %>
+            <%= button_to "Devolver", return_rental_path(rental), method: :patch %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Nova locação", new_rental_path %>
